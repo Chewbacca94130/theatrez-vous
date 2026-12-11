@@ -71,6 +71,7 @@ h2 { font-size: 19px; margin: 0 0 12px; }
 .tableau td { padding: 10px; border-bottom: 1px solid var(--trait); vertical-align: top; }
 .actions-ligne { white-space: nowrap; text-align: right; }
 .actions-ligne form { display: inline; margin-left: 12px; }
+.actions-ligne > a { display: inline-block; padding: 6px 0; }
 @media (max-width: 640px) {
   .tableau thead { display: none; }
   .tableau tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--trait); }
