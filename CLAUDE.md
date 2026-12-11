@@ -49,9 +49,13 @@ Consignes pour travailler sur ce dépôt. Elles reprennent les règles et conven
 ## CHANGELOG et livraisons
 
 - `CHANGELOG.md` : une section par version (« Version x.y (en préparation) », puis « (en production le …) »), avec des sous-sections par public : **Pour la troupe** / **Site** / **Régie**, puis toujours **Pour la mise en ligne** : migrations à exécuter, liste exacte des fichiers à téléverser (« (nouveau) » pour les nouveaux), et ce qu'il ne faut pas toucher.
-- Le déploiement se fait **par FTP**, à la main, par Olivier. Quand une livraison est demandée, préparer un dossier `a-envoyer-x.y/` (hors Git) avec :
-  - `site/` : seulement les fichiers changés, dans leurs sous-dossiers, prêts à copier à la racine du site ;
+- Le déploiement se fait **par FTP**, à la main, par Olivier, depuis son clone local du dépôt.
+- **Chaque PR qui change un fichier du site contient son dossier à déployer** `a-envoyer-x.y/`, versionné dans la PR (Olivier le retrouve dans son dépôt local après un `git pull`) :
+  - `site/` : **seulement les fichiers changés**, dans l'arborescence du site, prêts à copier tels quels à la racine ; jamais `includes/config.php`, jamais `uploads/` (sauf son `.htaccess` s'il change), jamais `database/` ;
   - `LISEZMOI.md` : titre « Livraison x.y — sujet (date) », version de base à envoyer avant, migrations (ou « Aucune migration »), fichiers à téléverser, ce qu'il ne faut pas toucher (`includes/config.php`, `.htaccess`), puis les vérifications à faire dans la Régie et sur le site.
+- Numéros : chaque PR ouverte prend le numéro suivant (0.2, 0.3, 0.4…), dans l'ordre où elles seront déployées, et `includes/version.php` du dossier porte ce numéro. Si deux PR touchent le même fichier, le dossier de la seconde contient le fichier avec les changements des deux, et son LISEZMOI demande d'envoyer la première avant.
+- Une PR qui ne change aucun fichier du site (documentation seulement) n'a pas de dossier, et sa description le dit.
+- Les dossiers `a-envoyer-*` eux-mêmes ne sont jamais téléversés : seul le contenu de leur `site/` l'est.
 - Aperçus (captures) : dossier `apercus/`.
 
 ## Tester
