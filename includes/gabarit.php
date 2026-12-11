@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Gabarit du site public : la marquise (bandeau), le menu et le pied de page.
 
 require_once __DIR__ . '/site.php';
+require_once __DIR__ . '/statistiques.php';
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -18,6 +19,7 @@ const MENU_SITE = [
 
 function entete_site(string $titre, string $page, string $description = ''): void
 {
+    enregistrer_page_affichee();
     $nom = parametre('nom_troupe', 'Théâtrez-vous');
     $bandeau = bandeau_actif();
     $description = $description ?: parametre('presentation');

@@ -40,4 +40,21 @@
     });
     vision.addEventListener('click', (e) => { if (e.target === vision || e.target.closest('.fermer')) vision.close(); });
   }
+
+  // Statistiques : un clic vers un autre site (billetterie, inscription, réseaux, courriel) est noté
+  // en arrière-plan, sans témoin. Rien n'est envoyé si le navigateur demande « Ne pas me suivre ».
+  if (navigator.sendBeacon && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || a.closest('[data-sans-stat]')) return;
+      const lien = a.getAttribute('href');
+      const externe = /^(mailto|tel):/i.test(lien) || (a.host && a.host !== location.host && /^https?:$/.test(a.protocol));
+      if (!externe) return;
+      const donnees = new FormData();
+      donnees.append('lien', lien);
+      donnees.append('page', (location.pathname.split('/').pop() || 'index').replace(/\.php$/, ''));
+      donnees.append('p', new URLSearchParams(location.search).get('p') || '');
+      navigator.sendBeacon('stat.php', donnees);
+    });
+  }
 }
