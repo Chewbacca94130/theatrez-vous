@@ -26,6 +26,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             "Bonjour,\n\n{$moi['courriel']} vous invite à gérer le site de Théâtrez-vous.\n\n"
             . "Choisissez votre mot de passe avec ce lien (valable 48 heures) :\n$lien\n\nÀ bientôt en coulisses !");
         flash($ok ? "Invitation envoyée à $courriel." : "L’invitation n’a pas pu partir. Lien à transmettre vous-même : $lien", $ok ? 'ok' : 'erreur');
+    } elseif ($action === 'modifier') {
+        $id = (int) ($_POST['id'] ?? 0);
+        $nom = post('nom', 120);
+        $courriel = mb_strtolower(post('courriel', 190));
+        if (!filter_var($courriel, FILTER_VALIDATE_EMAIL)) {
+            flash('Adresse courriel invalide.', 'erreur');
+            rediriger('compte.php?modifier=' . $id);
+        }
+        $st = $pdo->prepare('SELECT COUNT(*) FROM admins WHERE courriel = ? AND id <> ?');
+        $st->execute([$courriel, $id]);
+        if ((int) $st->fetchColumn() > 0) {
+            flash('Une autre personne utilise déjà ce courriel.', 'erreur');
+            rediriger('compte.php?modifier=' . $id);
+        }
+        $pdo->prepare('UPDATE admins SET nom = ?, courriel = ? WHERE id = ?')->execute([$nom, $courriel, $id]);
+        if ($id === $moi['id']) {
+            $_SESSION['admin_courriel'] = $courriel;
+        }
+        flash('Personne mise à jour.');
     } elseif ($action === 'retirer') {
         $id = (int) ($_POST['id'] ?? 0);
         if ($id === $moi['id']) {
@@ -51,9 +70,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $admins = $pdo->query('SELECT id, courriel, nom, mot_de_passe <> \'\' AS actif, cree_le FROM admins ORDER BY cree_le')->fetchAll();
+$aModifier = null;
+foreach ($admins as $a) {
+    if ((int) $a['id'] === (int) ($_GET['modifier'] ?? 0)) $aModifier = $a;
+}
 entete('Accès à la Régie', 'compte');
 ?>
 <h1>Accès à la Régie</h1>
+<?php if ($aModifier): ?>
+<section class="carte" id="modifier">
+  <h2>Modifier <?= h($aModifier['nom'] ?: $aModifier['courriel']) ?></h2>
+  <form method="post" class="formulaire">
+    <?= champ_csrf() ?><input type="hidden" name="action" value="modifier"><input type="hidden" name="id" value="<?= (int) $aModifier['id'] ?>">
+    <div class="grille-2">
+      <label>Nom <input name="nom" maxlength="120" value="<?= h($aModifier['nom']) ?>" autofocus></label>
+      <label>Courriel <input type="email" name="courriel" maxlength="190" required value="<?= h($aModifier['courriel']) ?>"></label>
+    </div>
+    <p class="aide">Le courriel sert à se connecter à la Régie : si vous le changez, la personne devra utiliser la nouvelle adresse (son mot de passe ne change pas).</p>
+    <div class="actions"><button class="bouton">Enregistrer</button> <a href="compte.php">Annuler</a></div>
+  </form>
+</section>
+<?php endif; ?>
 <section class="carte">
   <h2>Personnes ayant accès</h2>
   <table class="tableau">
@@ -64,6 +101,7 @@ entete('Accès à la Régie', 'compte');
         <td><?= h($a['nom'] ? $a['nom'] . ' · ' . $a['courriel'] : $a['courriel']) ?><?= (int) $a['id'] === $moi['id'] ? ' <span class="pastille">vous</span>' : '' ?></td>
         <td><?= $a['actif'] ? 'Accès actif' : 'Invitation en attente' ?></td>
         <td class="actions-ligne">
+          <a href="compte.php?modifier=<?= (int) $a['id'] ?>#modifier">Modifier</a>
           <?php if (!$a['actif']): ?>
             <form method="post"><?= champ_csrf() ?><input type="hidden" name="action" value="renvoyer"><input type="hidden" name="courriel" value="<?= h($a['courriel']) ?>"><button class="bouton-lien">Renvoyer l’invitation</button></form>
           <?php endif; ?>
