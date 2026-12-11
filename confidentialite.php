@@ -19,5 +19,7 @@ entete_site('Confidentialité', 'accueil');
   <p>Chaque envoi contient un lien de désabonnement. Pour consulter, corriger ou faire effacer vos renseignements, écrivez à la personne responsable de la protection des renseignements personnels de la troupe<?= $courriel ? ' : <a href="mailto:' . h($courriel) . '">' . h($courriel) . '</a>' : '' ?>.</p>
   <h2>Témoins (cookies)</h2>
   <p>Le site public n’utilise aucun témoin de suivi. Les vidéos intégrées proviennent de YouTube en mode confidentialité renforcée, ou de Vimeo.</p>
+  <h2>Statistiques de visite</h2>
+  <p>Pour savoir quelles pages intéressent le public, le site compte les pages vues et les clics vers la billetterie, sans témoin et sans outil externe. Votre adresse IP n’est pas gardée : elle sert seulement, le jour même, à distinguer les visiteurs, au moyen d’une empreinte qui change chaque jour. Nous ne pouvons donc ni vous reconnaître ni vous suivre d’un jour à l’autre. Si votre navigateur demande « Ne pas me suivre » (Do Not Track ou Global Privacy Control), rien n’est compté. Ces chiffres sont effacés après deux ans.</p>
 </section>
 <?php pied_site();

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/includes/site.php';
+require __DIR__ . '/includes/statistiques.php';
 
 // « Ajouter à mon agenda » : un fichier .ics pour une représentation.
 $st = db()->prepare('SELECT r.*, p.titre, p.slug, p.accroche, l.nom AS lieu, l.adresse FROM representations r
@@ -12,6 +13,7 @@ if (!$r) {
     http_response_code(404);
     exit('Représentation introuvable.');
 }
+enregistrer_vue('agenda', 'calendrier', (string) $r['slug']);
 
 $echapper = fn(string $s) => str_replace(["\\", ';', ',', "\n"], ["\\\\", '\;', '\,', '\n'], $s);
 $utc = fn(string $dt) => gmdate('Ymd\THis\Z', strtotime($dt));

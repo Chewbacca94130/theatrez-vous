@@ -7,6 +7,7 @@ require __DIR__ . '/../includes/db.php';
 require __DIR__ . '/../includes/site.php';
 require __DIR__ . '/../includes/courriel.php';
 require __DIR__ . '/../includes/version.php';
+require __DIR__ . '/../includes/statistiques.php';
 
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
@@ -33,6 +34,7 @@ const MENU_REGIE = [
     'Troupe'        => ['membres' => ['Membres', 'membres.php']],
     'Galerie'       => ['medias' => ['Photos, vidéos et affiches', 'medias.php']],
     'Public'        => ['abonnes' => ['Abonnés', 'abonnes.php'], 'infolettre' => ['Infolettre', 'infolettre.php'], 'messages' => ['Messages reçus', 'messages.php']],
+    'Analyse'       => ['statistiques' => ['Statistiques', 'statistiques.php'], 'nouveautes' => ['Nouveautés', 'nouveautes.php']],
     'Site'          => ['bandeau' => ['Bandeau', 'bandeau.php'], 'reglages' => ['Accueil et coordonnées', 'reglages.php'], 'compte' => ['Accès à la Régie', 'compte.php']],
 ];
 
@@ -137,6 +139,16 @@ function ouvrir_session_admin(int $id, string $courriel): void
     $_SESSION['admin_id'] = $id;
     $_SESSION['admin_courriel'] = $courriel;
     $_SESSION['derniere_activite'] = time();
+    marquer_navigateur_regie();
+}
+
+/** Ce navigateur sert à la Régie : ses visites du site public ne comptent plus dans les statistiques. */
+function marquer_navigateur_regie(): void
+{
+    if (!empty($_COOKIE[TEMOIN_REGIE]) || headers_sent()) return;
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $racine = rtrim(dirname($_SERVER['SCRIPT_NAME'], 2), '/\\') . '/';
+    setcookie(TEMOIN_REGIE, '1', ['expires' => time() + 2 * 365 * 86400, 'path' => $racine, 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
 }
 
 function admin_connecte(): ?array
@@ -155,6 +167,7 @@ function exiger_connexion(): array
 {
     $admin = admin_connecte();
     if (!$admin) rediriger('connexion.php');
+    marquer_navigateur_regie();   // pour les sessions ouvertes avant la version 0.4
     return $admin;
 }
 
