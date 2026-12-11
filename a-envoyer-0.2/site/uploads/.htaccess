@@ -1,0 +1,12 @@
+# Fichiers téléversés depuis la Régie : images et PDF seulement, aucun script exécuté.
+<FilesMatch "\.(?i:php\d?|phtml|phar|pl|py|cgi|sh|html?|js|svg)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI
+# php_flag n'est permis qu'avec mod_php ; chez OVH (PHP en FastCGI) il provoque une erreur 500.
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
