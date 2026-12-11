@@ -18,9 +18,10 @@ entete_site('', 'accueil');
 <section class="scene <?= $rideau ? 'avec-rideau' : '' ?>" aria-labelledby="titre-scene">
   <svg class="decor" aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="none">
     <path d="M0 400 L260 210 L380 280 L620 70 L760 190 L860 120 L1100 300 L1240 220 L1440 330 L1440 400Z" fill="#1F4A1C"/>
-    <path d="M600 92 L620 70 L680 125 L650 112Z M845 135 L860 120 L905 160Z" fill="#8DC63F"/>
+    <path d="M600 92 L620 70 L680 125 L650 112Z M845 135 L860 120 L905 160Z" fill="#9DB57A"/>
     <path d="M0 400 L180 300 L420 360 L700 250 L980 350 L1200 290 L1440 380 L1440 400Z" fill="#163614"/>
   </svg>
+  <img class="eglise" src="images/eglise.svg" alt="" width="420" height="410">
   <div class="faisceau" aria-hidden="true"></div>
   <div class="plancher" aria-hidden="true"></div>
 
