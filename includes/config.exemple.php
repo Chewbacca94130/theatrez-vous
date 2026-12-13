@@ -10,7 +10,8 @@ return [
     // Adresse publique du site, sans barre finale (sert dans les liens des courriels).
     'url_site' => 'https://theatrez-vous.ca',
 
-    // Expéditeur des courriels (une adresse du domaine ; pas besoin d'une vraie boîte).
+    // Expéditeur des courriels. Chez OVH, ce doit être une VRAIE boîte courriel du domaine (créée dans l'espace client,
+    // Emails) : avec une adresse inexistante, mail() répond « envoyé » mais OVH jette le message sans rien dire.
     'courriel_expediteur' => 'ne-pas-repondre@theatrez-vous.ca',
 
     // Adresse qui reçoit les messages du formulaire « Nous joindre ».

@@ -24,6 +24,8 @@ function envoyer_courriel(string $destinataire, string $sujet, string $texte, st
         'MIME-Version'              => '1.0',
         'Content-Type'              => 'text/plain; charset=UTF-8',
         'Content-Transfer-Encoding' => '8bit',
+        'Message-ID'                => '<' . bin2hex(random_bytes(12)) . '@' . (substr(strrchr($expediteur, '@'), 1)) . '>',
+        'Date'                      => date('r'),
     ] + $entetes_sup;
     if ($repondre_a !== '') $entetes['Reply-To'] = $repondre_a;
     $ok = @mail($destinataire, mb_encode_mimeheader($sujet, 'UTF-8'), str_replace("\n", "\r\n", $texte), $entetes, '-f' . $expediteur);
