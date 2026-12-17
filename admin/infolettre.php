@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($action === 'test') {
             $ok = envoyer_courriel($admin['courriel'], '[Essai] ' . post('sujet'), post('texte') . "\n\n—\n(Essai : le lien de désabonnement apparaîtra ici.)");
-            flash($ok ? 'Essai envoyé à ' . $admin['courriel'] . '.' : 'L’essai n’a pas pu partir.', $ok ? 'ok' : 'erreur');
+            flash($ok ? 'Essai envoyé à ' . $admin['courriel'] . '.' : 'L’essai n’a pas pu partir (' . courriel_erreur() . ').', $ok ? 'ok' : 'erreur');
         } elseif ($action === 'envoyer') {
             $dest = destinataires($interet);
             if (!$dest) {
