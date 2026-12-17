@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ok = envoyer_courriel($courriel, 'Invitation à la Régie de Théâtrez-vous',
             "Bonjour,\n\n{$moi['courriel']} vous invite à gérer le site de Théâtrez-vous.\n\n"
             . "Choisissez votre mot de passe avec ce lien (valable 48 heures) :\n$lien\n\nÀ bientôt en coulisses !");
-        flash($ok ? "Invitation envoyée à $courriel." : "L’invitation n’a pas pu partir. Lien à transmettre vous-même : $lien", $ok ? 'ok' : 'erreur');
+        flash($ok ? "Invitation envoyée à $courriel (vérifiez les indésirables). Au besoin, lien à transmettre vous-même : $lien" : "L’invitation n’a pas pu partir (" . courriel_erreur() . "). Lien à transmettre vous-même : $lien", $ok ? 'ok' : 'erreur');
     } elseif ($action === 'modifier') {
         $id = (int) ($_POST['id'] ?? 0);
         $nom = post('nom', 120);

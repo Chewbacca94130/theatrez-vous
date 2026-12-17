@@ -43,7 +43,7 @@ Depuis une production, « Préparer une annonce aux abonnés » crée un brouill
 
 1. **Créer la base MySQL** : espace client OVH, *Web Cloud → Hébergements → Bases de données → Créer une base de données*. Notez le serveur, le nom, l'utilisateur et le mot de passe.
 2. **Créer les tables** : phpMyAdmin, onglet *Importer* : `database/schema.sql`, puis `database/donnees_initiales.sql`.
-3. **Configurer l'accès** : copiez `includes/config.exemple.php` en `includes/config.php` et remplissez-le (base, `url_site`, `courriel_expediteur` avec une adresse du domaine).
+3. **Configurer l'accès** : copiez `includes/config.exemple.php` en `includes/config.php` et remplissez-le (base, `url_site`, `courriel_expediteur` avec une boîte courriel **réellement créée** sur le domaine : sinon OVH jette les courriels sans erreur), et le mot de passe de cette boîte dans `smtp_mot_de_passe` : les courriels partent alors signés DKIM par OVH, ce qu'exige Yahoo. Dans la zone DNS du domaine, vérifiez SPF (`include:mx.ovh.ca` ou `include:mx.ovh.com`), activez DKIM (*Web Cloud → Emails*) et ajoutez un enregistrement DMARC.
 4. **PHP 8.1 ou plus récent** (*Hébergements → Informations générales*, ou `.ovhconfig`).
 5. **Téléverser par FTP** tout le dépôt sauf `database/`, avec les fichiers cachés `.htaccess` (racine, `admin/`, `includes/`, `uploads/`).
 6. **Ouvrir `/admin/`** : à la première visite, la Régie propose de créer le compte de Natacha. Les autres personnes sont ensuite invitées dans *Site → Accès à la Régie*.

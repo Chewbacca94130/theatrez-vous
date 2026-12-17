@@ -2,6 +2,20 @@
 
 Ce qui a changé à chaque version du site et de la Régie. La page « Analyse → Nouveautés » de la Régie affiche ce fichier (sans les sections « Pour la mise en ligne », réservées à la personne qui envoie les fichiers).
 
+## Version 0.5 (en préparation, 17 décembre 2026) : les courriels arrivent chez Yahoo
+
+### Pour la troupe
+
+- **Invitations, mots de passe, confirmations d’abonnement et infolettres** partent maintenant de la vraie boîte courriel de la troupe, par le serveur d’envoi d’OVH, avec une signature (DKIM) qui prouve qu’ils viennent bien du site. Yahoo, qui jetait les invitations à la Régie sans prévenir, les accepte ; Gmail et Outlook les classent aussi moins souvent dans les indésirables.
+- Quand un courriel ne peut pas partir, la Régie dit pourquoi (par exemple « mot de passe refusé par le serveur courriel ») au lieu d’un simple échec, et donne toujours le lien à transmettre soi-même.
+- Les longs liens (invitation, désabonnement) ne sont plus coupés par certaines messageries.
+
+### Pour la mise en ligne
+
+- **Aucune migration.**
+- **Nouvelles clés dans `includes/config.php`** (à ajouter à la main, voir `a-envoyer-0.5/LISEZMOI.md`) : `envoi_courriels` passe à `'smtp'`, plus `smtp_serveur`, `smtp_port`, `smtp_utilisateur`, `smtp_mot_de_passe`. Sans ces clés, le site continue d’envoyer comme avant avec `mail()`.
+- Fichiers : voir `a-envoyer-0.5/LISEZMOI.md`.
+
 ## Version 0.4 (en préparation, 11 décembre 2026) : statistiques de visite, page Nouveautés, modifier les accès à la Régie
 
 ### Pour la troupe
