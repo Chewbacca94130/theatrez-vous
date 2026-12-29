@@ -32,6 +32,11 @@ function entete_site(string $titre, string $page, string $description = ''): voi
   <meta name="description" content="<?= h($description) ?>">
   <meta property="og:title" content="<?= h($titre ?: $nom) ?>">
   <meta property="og:description" content="<?= h($description) ?>">
+  <script>
+    // Avant l'affichage : menu repliable, et rideau déjà ouvert si on l'a vu se lever pendant cette visite.
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('rideau-vu')) document.documentElement.classList.add('rideau-vu'); } catch (e) {}
+  </script>
   <link rel="icon" href="images/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +61,8 @@ function entete_site(string $titre, string $page, string $description = ''): voi
 <?php endif; ?>
 <header class="entete">
   <a class="logo" href="./"><img src="images/logo.jpg" alt="<?= h($nom) ?>, troupe de théâtre" width="180" height="88"></a>
-  <nav class="menu" aria-label="Menu principal">
+  <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-icone" aria-hidden="true"></span>Menu</button>
+  <nav class="menu" id="menu" aria-label="Menu principal">
     <?php foreach (MENU_SITE as $cle => [$libelle, $href]): ?>
       <a href="<?= h($href) ?>" <?= $cle === $page ? 'aria-current="page"' : '' ?>><?= h($libelle) ?></a>
     <?php endforeach; ?>
@@ -64,6 +70,35 @@ function entete_site(string $titre, string $page, string $description = ''): voi
   </nav>
 </header>
 <main id="contenu">
+<?php
+}
+
+/** Ouverture d'une page intérieure : le titre devant le même ciel que la scène d'accueil. $suite : HTML déjà échappé (onglets). */
+function ouverture_page(string $titre, string $intro = '', string $suite = ''): void
+{
+    ?>
+<header class="ouverture">
+  <span class="etoiles" aria-hidden="true"></span>
+  <img class="montagnes" src="images/montagnes.svg" alt="" width="2400" height="420">
+  <div class="ouverture-texte">
+    <h1><?= h($titre) ?></h1>
+    <?php if ($intro !== ''): ?><p><?= h($intro) ?></p><?php endif; ?>
+    <?= $suite ?>
+  </div>
+</header>
+<?php
+}
+
+/** Photo agrandie, avec passage à la photo suivante (liens « data-agrandir »). */
+function visionneuse(): void
+{
+    ?>
+<dialog class="visionneuse" aria-label="Photo agrandie">
+  <button class="fermer" type="button" aria-label="Fermer">×</button>
+  <button class="tourner tourner-avant" type="button" aria-label="Photo précédente">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="tourner tourner-apres" type="button" aria-label="Photo suivante">›</button>
+</dialog>
 <?php
 }
 

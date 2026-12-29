@@ -2,6 +2,29 @@
 
 Ce qui a changé à chaque version du site et de la Régie. La page « Analyse → Nouveautés » de la Régie affiche ce fichier (sans les sections « Pour la mise en ligne », réservées à la personne qui envoie les fichiers).
 
+## Version 0.6 (en préparation, 29 décembre 2026) : une vraie scène à l’ouverture du rideau
+
+### Pour la troupe
+
+- **Le ciel** : le rideau s’ouvre maintenant sur un ciel du soir au-dessus des Laurentides, avec la lune, des étoiles, des nuages qui dérivent et la forêt au pied des montagnes.
+- **La poursuite** : un projecteur accroché aux cintres éclaire la scène, avec un faisceau bien visible et un rond de lumière sur les planches. Sur ordinateur, elle suit la souris du visiteur.
+- **Les planches** : un vrai plancher de bois en perspective, avec les joints, les clous et le grain, bordé par les feux de la rampe.
+- **Le rideau** : les plis du velours se resserrent quand il s’ouvre, et il tombe jusqu’aux planches.
+
+### Site
+
+- Une charte plus unie : le bleu nuit du ciel remplace le noir, et chaque page s’ouvre sur le même paysage que la scène.
+- Le menu reste en haut de l’écran quand on descend dans la page. Sur téléphone, il se replie derrière un bouton « Menu ».
+- Entre deux saisons, l’accueil montre les derniers spectacles sous « Déjà sur scène ».
+- Toute la carte d’une pièce est cliquable, et plus seulement son titre.
+- Dans la galerie et sur la fiche d’une pièce, on passe d’une photo agrandie à l’autre avec les flèches.
+- Le numéro de téléphone de la page « Nous joindre » se compose d’un toucher.
+
+### Pour la mise en ligne
+
+- **Aucune migration**, aucune nouvelle clé dans `includes/config.php`.
+- Fichiers : voir `a-envoyer-0.6/LISEZMOI.md`.
+
 ## Version 0.5 (en préparation, 17 décembre 2026) : les courriels arrivent chez Yahoo
 
 ### Pour la troupe

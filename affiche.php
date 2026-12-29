@@ -14,15 +14,14 @@ if ($vue === 'repertoire') {
 
 entete_site('À l’affiche', 'affiche', 'Pièces, ateliers et événements de la troupe : en cours, à venir et répertoire.');
 ?>
-<section class="bande bande-ivoire">
-  <div class="bande-entete">
-    <h1>À l’affiche</h1>
-    <nav class="onglets" aria-label="Programmation">
+<?php ob_start(); ?>
+    <nav class="onglets onglets-clairs" aria-label="Programmation">
       <?php foreach ($vues as $k => $l): ?>
-        <a href="?vue=<?= $k ?>" <?= $vue === $k ? 'aria-current="page"' : '' ?>><?= h($l) ?> <span>(<?= count($par[$k]) ?>)</span></a>
+        <a href="?vue=<?= $k ?>" <?= $vue === $k ? 'aria-current="page"' : '' ?>><?= h($l) ?>&nbsp;<span>(<?= count($par[$k]) ?>)</span></a>
       <?php endforeach; ?>
     </nav>
-  </div>
+<?php ouverture_page('À l’affiche', 'Pièces, ateliers et événements de la troupe.', (string) ob_get_clean()); ?>
+<section class="bande bande-ivoire">
   <?php if ($par[$vue]): ?>
     <div class="grille-cartes"><?php foreach ($par[$vue] as $p) echo carte_production($p); ?></div>
   <?php else: ?>

@@ -10,9 +10,7 @@ $medias = $filtre ? array_values(array_filter($tous, fn($m) => $m['slug'] === $f
 
 entete_site('La galerie', 'galerie', 'Photos, vidéos et affiches des spectacles et ateliers de la troupe.');
 ?>
-<section class="bande bande-verte page-galerie">
-  <div class="bande-entete">
-    <h1>La galerie</h1>
+<?php ob_start(); ?>
     <?php if ($productions): ?>
       <nav class="onglets onglets-clairs" aria-label="Filtrer par production">
         <a href="galerie.php" <?= $filtre === '' ? 'aria-current="page"' : '' ?>>Tout</a>
@@ -21,7 +19,8 @@ entete_site('La galerie', 'galerie', 'Photos, vidéos et affiches des spectacles
         <?php endforeach; ?>
       </nav>
     <?php endif; ?>
-  </div>
+<?php ouverture_page('La galerie', 'Photos, vidéos et affiches des spectacles et des ateliers.', (string) ob_get_clean()); ?>
+<section class="bande bande-ivoire page-galerie">
   <?php if (!$medias): ?>
     <p class="vide">Les premières photos arrivent bientôt.</p>
   <?php endif; ?>
@@ -40,5 +39,5 @@ entete_site('La galerie', 'galerie', 'Photos, vidéos et affiches des spectacles
     <?php endforeach; ?>
   </div>
 </section>
-<dialog class="visionneuse" aria-label="Photo agrandie"><button class="fermer" type="button" aria-label="Fermer">×</button><img alt=""></dialog>
+<?php visionneuse(); ?>
 <?php pied_site();

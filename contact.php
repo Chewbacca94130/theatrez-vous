@@ -36,13 +36,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 entete_site('Nous joindre', 'contact');
 ?>
+<?php ouverture_page('Nous joindre', 'Une question sur un spectacle, une envie de monter sur scène ou de soutenir la troupe ? Écrivez-nous.'); ?>
 <section class="bande bande-ivoire">
   <div class="contact">
     <div>
-      <h1>Nous joindre</h1>
-      <p>Une question sur un spectacle, une envie de monter sur scène ou de soutenir la troupe ? Écrivez-nous.</p>
+      <h2>Nos coordonnées</h2>
       <?php if ($c = parametre('courriel')): ?><p><strong>Courriel</strong><br><a href="mailto:<?= h($c) ?>"><?= h($c) ?></a></p><?php endif; ?>
-      <?php if ($t = parametre('telephone')): ?><p><strong>Téléphone</strong><br><?= h($t) ?></p><?php endif; ?>
+      <?php if ($t = parametre('telephone')): ?><p><strong>Téléphone</strong><br><a href="tel:<?= h(preg_replace('/\D/', '', $t)) ?>"><?= h($t) ?></a></p><?php endif; ?>
       <?php foreach (db()->query('SELECT * FROM lieux ORDER BY id') as $l): ?>
         <p><strong><?= h($l['nom']) ?></strong><br><?= h($l['adresse']) ?><?php if ($l['carte']): ?><br><a href="<?= h($l['carte']) ?>" rel="noopener">Voir sur la carte</a><?php endif; ?></p>
       <?php endforeach; ?>
