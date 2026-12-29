@@ -10,19 +10,22 @@ $prochaine = $aVenir[0] ?? null;
 $jours = $prochaine ? (int) floor((strtotime(substr($prochaine['debut'], 0, 10)) - strtotime('today')) / 86400) : null;
 $infos = $vedette ? array_slice(array_filter(array_map('trim', explode("\n", (string) $vedette['infos']))), 0, 3) : [];
 $affiche = array_values(array_filter($productions, fn($p) => $p['statut_calcule'] !== 'repertoire'));
+$recentes = array_values(array_filter($productions, fn($p) => $p['statut_calcule'] === 'repertoire'));
 $medias = medias(null, 6);
 $rideau = parametre('rideau', '1') === '1';
 
 entete_site('', 'accueil');
 ?>
 <section class="scene <?= $rideau ? 'avec-rideau' : '' ?>" aria-labelledby="titre-scene">
-  <svg class="decor" aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="none">
-    <path d="M0 400 L260 210 L380 280 L620 70 L760 190 L860 120 L1100 300 L1240 220 L1440 330 L1440 400Z" fill="#1F4A1C"/>
-    <path d="M600 92 L620 70 L680 125 L650 112Z M845 135 L860 120 L905 160Z" fill="#8DC63F"/>
-    <path d="M0 400 L180 300 L420 360 L700 250 L980 350 L1200 290 L1440 380 L1440 400Z" fill="#163614"/>
-  </svg>
-  <div class="faisceau" aria-hidden="true"></div>
-  <div class="plancher" aria-hidden="true"></div>
+  <div class="ciel" aria-hidden="true"><span class="etoiles"></span><span class="lune"></span><span class="nuage nuage-1"></span><span class="nuage nuage-2"></span></div>
+  <img class="montagnes" src="images/montagnes.svg" alt="" width="2400" height="420">
+  <div class="plancher" aria-hidden="true"><img src="images/planches.svg" alt="" width="2400" height="240"></div>
+  <img class="eglise" src="images/eglise.svg" alt="" width="420" height="410">
+  <div class="poursuite" aria-hidden="true">
+    <div class="rond"></div>
+    <div class="faisceau"></div>
+    <svg class="projecteur" viewBox="0 0 60 70" width="60" height="70"><path d="M30 0v32" stroke="#0a0c12" stroke-width="5"/><g class="tete"><rect x="15" y="14" width="30" height="36" rx="5" fill="#161a24"/><path d="M19 20h22M19 26h22" stroke="#343b4c" stroke-width="2"/><path d="M12 50h36l3 9H9z" fill="#0d1018"/><ellipse cx="30" cy="59" rx="20" ry="5" fill="#fff6dc"/></g></svg>
+  </div>
 
   <div class="affiche-scene">
     <?php if ($vedette): ?>
@@ -57,6 +60,7 @@ entete_site('', 'accueil');
     <?php endif; ?>
   </div>
 
+  <div class="rampe" aria-hidden="true"></div>
   <div class="lambrequin" aria-hidden="true"></div>
   <?php if ($rideau): ?>
     <div class="rideau rideau-gauche" aria-hidden="true"></div>
@@ -75,6 +79,16 @@ entete_site('', 'accueil');
     <p class="vide">La prochaine saison se prépare en coulisses. <a href="#abonnement">Abonnez-vous</a> pour savoir quand le rideau se lève.</p>
   <?php endif; ?>
 </section>
+
+<?php if (!$affiche && $recentes): // entre deux saisons, l'accueil montre les derniers spectacles ?>
+<section class="bande bande-ivoire bande-suite" aria-labelledby="titre-recentes">
+  <div class="bande-entete">
+    <h2 id="titre-recentes">Déjà sur scène</h2>
+    <a href="affiche.php?vue=repertoire">Tout le répertoire</a>
+  </div>
+  <div class="grille-cartes"><?php foreach (array_slice($recentes, 0, 3) as $p) echo carte_production($p); ?></div>
+</section>
+<?php endif; ?>
 
 <?php if ($medias): ?>
 <section class="bande bande-verte" aria-labelledby="titre-galerie">

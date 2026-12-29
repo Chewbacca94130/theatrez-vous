@@ -80,11 +80,12 @@ entete_site($p['titre'], 'affiche', $p['accroche'] ?: mb_substr(strip_tags((stri
           <?php elseif ($m['genre'] === 'document'): ?>
             <figure class="tuile tuile-doc"><a href="<?= h(source_fichier($m['fichier'])) ?>"><?= h($m['legende'] ?: 'Document') ?> (PDF)</a></figure>
           <?php else: ?>
-            <figure class="tuile"><img src="<?= h(source_fichier($m['fichier'])) ?>" alt="<?= h($m['legende']) ?>" loading="lazy"><?php if ($m['legende'] || $m['credit']): ?><figcaption><?= h($m['legende']) ?><?= $m['credit'] ? ' · ' . h($m['credit']) : '' ?></figcaption><?php endif; ?></figure>
+            <figure class="tuile"><a href="<?= h(source_fichier($m['fichier'])) ?>" data-agrandir><img src="<?= h(source_fichier($m['fichier'])) ?>" alt="<?= h($m['legende']) ?>" loading="lazy"></a><?php if ($m['legende'] || $m['credit']): ?><figcaption><?= h($m['legende']) ?><?= $m['credit'] ? ' · ' . h($m['credit']) : '' ?></figcaption><?php endif; ?></figure>
           <?php endif; ?>
         <?php endforeach; ?>
       </div>
     </section>
+    <?php visionneuse(); ?>
   <?php endif; ?>
 </article>
 <?php pied_site();

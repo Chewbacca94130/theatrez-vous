@@ -1,6 +1,6 @@
 # Théâtrez-vous : site de la troupe
 
-Site de la troupe de théâtre amateur Théâtrez-vous (Mont-Tremblant). Le site public s'ouvre comme une salle de spectacle : rideau orange, montagnes en décor, projecteur sur la production en vedette. Tout son contenu se gère dans **la Régie** (`/admin/`), construite sur la même mécanique que l'admin des Mamabeast : PHP et MySQL chez OVH, sans outil externe.
+Site de la troupe de théâtre amateur Théâtrez-vous (Mont-Tremblant). Le site public s'ouvre comme une salle de spectacle : rideau de velours bordeaux, montagnes et église du Village en décor, projecteur sur la production en vedette. Tout son contenu se gère dans **la Régie** (`/admin/`), construite sur la même mécanique que l'admin des Mamabeast : PHP et MySQL chez OVH, sans outil externe.
 
 ## Ce que fait le site
 

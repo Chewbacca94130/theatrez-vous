@@ -7,8 +7,8 @@ $repertoire = array_values(array_filter(productions(), fn($p) => $p['statut_calc
 
 entete_site('La troupe', 'troupe');
 ?>
+<?php ouverture_page('Les coulisses de la troupe'); ?>
 <section class="bande bande-ivoire">
-  <h1>Les coulisses de la troupe</h1>
   <div class="texte-large"><?= texte_paragraphes(parametre('histoire', parametre('presentation'))) ?></div>
 </section>
 <?php if ($membres): ?>
