@@ -19,15 +19,30 @@
     });
   }
 
-  // La poursuite : le rond de lumière suit la souris sur les planches et le faisceau reste accroché au projecteur.
+  // La poursuite : le rond de lumière suit la souris sur les planches et le projecteur pivote pour l'éclairer.
   const poursuite = scene?.querySelector('.poursuite');
   if (poursuite) {
     const faisceau = poursuite.querySelector('.faisceau');
     const rond = poursuite.querySelector('.rond');
+    const lampe = poursuite.querySelector('.projecteur');
     let x = rideauFerme ? 0.78 : 0.5, cible = 0.5, image = 0;
+    // Le projecteur pivote vers le rond, et le faisceau relie les bords de sa lentille aux bords du rond.
+    // Dans le dessin (60 × 70) : pivot en (30, 32), lentille 27 unités plus bas, large de 2 × 19 unités.
     const placer = () => {
-      const ecart = scene.clientWidth * x - (faisceau.offsetLeft + faisceau.offsetWidth / 2);
-      faisceau.style.transform = `matrix(1, 0, ${ecart / faisceau.offsetHeight}, 1, 0, 0)`;
+      const e = parseFloat(getComputedStyle(lampe).width) / 60;
+      const px = lampe.parentElement.clientWidth * parseFloat(getComputedStyle(poursuite).getPropertyValue('--lampe')) / 100;
+      const py = 34 + 32 * e;
+      const sx = scene.clientWidth * x, sy = faisceau.offsetHeight, r = rond.offsetWidth / 2;
+      const a = Math.atan2(sx - px, sy - py), cos = Math.cos(a), sin = Math.sin(a);
+      const lx = px + 27 * e * sin, ly = py + 27 * e * cos, l = 19 * e;
+      const point = (nom, X, Y) => poursuite.style.setProperty(nom, `${X.toFixed(1)}px ${Y.toFixed(1)}px`);
+      point('--g', lx - l * cos, ly + l * sin);
+      point('--d', lx + l * cos, ly - l * sin);
+      point('--sg', sx - r, sy);
+      point('--sd', sx + r, sy);
+      point('--sg2', sx - r * 0.56, sy);
+      point('--sd2', sx + r * 0.56, sy);
+      poursuite.style.setProperty('--angle', `${-a}rad`);
       rond.style.transform = `translateX(${scene.clientWidth * (x - 0.5)}px)`;
     };
     const avancer = () => {

@@ -24,7 +24,7 @@ entete_site('', 'accueil');
   <div class="poursuite" aria-hidden="true">
     <div class="rond"></div>
     <div class="faisceau"></div>
-    <svg class="projecteur" viewBox="0 0 60 70" width="60" height="70"><path d="M30 0v20" stroke="#0a0c12" stroke-width="5"/><g transform="rotate(-24 30 32)"><rect x="15" y="14" width="30" height="36" rx="5" fill="#161a24"/><path d="M19 20h22M19 26h22" stroke="#343b4c" stroke-width="2"/><path d="M12 50h36l3 9H9z" fill="#0d1018"/><ellipse cx="30" cy="59" rx="20" ry="5" fill="#fff6dc"/></g></svg>
+    <svg class="projecteur" viewBox="0 0 60 70" width="60" height="70"><path d="M30 0v32" stroke="#0a0c12" stroke-width="5"/><g class="tete"><rect x="15" y="14" width="30" height="36" rx="5" fill="#161a24"/><path d="M19 20h22M19 26h22" stroke="#343b4c" stroke-width="2"/><path d="M12 50h36l3 9H9z" fill="#0d1018"/><ellipse cx="30" cy="59" rx="20" ry="5" fill="#fff6dc"/></g></svg>
   </div>
 
   <div class="affiche-scene">

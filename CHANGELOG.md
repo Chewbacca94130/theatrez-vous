@@ -2,6 +2,17 @@
 
 Ce qui a changé à chaque version du site et de la Régie. La page « Analyse → Nouveautés » de la Régie affiche ce fichier (sans les sections « Pour la mise en ligne », réservées à la personne qui envoie les fichiers).
 
+## Version 0.7 (en préparation, 29 décembre 2026) : la poursuite part bien du projecteur
+
+### Site
+
+- **La poursuite** : le faisceau sort maintenant exactement de la lentille du projecteur, qui pivote pour suivre le rond de lumière sur les planches.
+
+### Pour la mise en ligne
+
+- **Aucune migration**, aucune nouvelle clé dans `includes/config.php`.
+- Fichiers : voir `a-envoyer-0.7/LISEZMOI.md`.
+
 ## Version 0.6 (en préparation, 29 décembre 2026) : une vraie scène à l’ouverture du rideau
 
 ### Pour la troupe
